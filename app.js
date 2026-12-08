@@ -10,7 +10,8 @@
   const keys = [...Object.keys(bindings), "KeyP"];
   const padButtons = [...document.querySelectorAll("[data-input]")];
   const extras = new Map();
-  const inputs = new Map();
+  const playerInputs = [new Map(), new Map()];
+  const gamepadLabels = [byId("gamepad-status"), byId("gamepad-status-2")];
   const romPicker = byId("rom-file");
   const extraPicker = byId("extra-files");
   const drop = byId("choose-rom");
@@ -48,49 +49,54 @@
     byId("sound-text").textContent = muted ? "开启声音" : "静音";
     byId("mute").setAttribute("aria-pressed", String(muted));
   }
-  function setInput(source, index, down) {
+  function setInput(source, index, down, player = 0) {
     if (state !== "playing") return;
+    const inputs = playerInputs[player];
     const wasHeld = [...inputs.values()].includes(index);
     if (down) inputs.set(source, index);
     else inputs.delete(source);
     const isHeld = [...inputs.values()].includes(index);
     if (wasHeld === isHeld) return;
-    post("input", { index, down: isHeld });
+    post("input", { player, index, down: isHeld });
+    if (player !== 0) return; // The on-screen buttons also serve as the 1P keyboard legend.
     for (const button of padButtons) {
       if (Number(button.dataset.input) === index) button.classList.toggle("held", isHeld);
     }
   }
   function clearInputs() {
-    inputs.clear();
+    for (const inputs of playerInputs) inputs.clear();
     for (const button of padButtons) button.classList.remove("held");
     post("release");
   }
-  function clearGamepad() {
-    for (const [source, index] of inputs) {
-      if (source.startsWith("pad-")) setInput(source, index, false);
+  function clearGamepad(player) {
+    for (const [source, index] of playerInputs[player]) {
+      if (source.startsWith("pad-")) setInput(source, index, false, player);
     }
-    post("releaseAxes");
+    post("releaseAxes", { player });
   }
-  function showGamepad(status, name) {
+  function showGamepad(player, status, name) {
     const messages = {
-      connected: "1P 手柄 · " + (name || "已连接"),
-      waiting: "连接后按一下手柄按钮",
+      connected: name || "已连接",
+      waiting: "按手柄按钮连接",
       unmapped: "此手柄未报告标准布局",
       blocked: "浏览器未开放手柄 · 参见使用指南"
     };
-    const label = byId("gamepad-status");
-    label.textContent = messages[status];
-    label.title = messages[status];
+    const label = gamepadLabels[player];
+    label.textContent = (player + 1) + "P 手柄 · " + messages[status];
+    label.title = label.textContent;
     label.dataset.state = status;
   }
   if (typeof navigator.getGamepads === "function" || typeof navigator.webkitGetGamepads === "function") {
     const acceptsPad = () => state === "playing" && !dialog.open && !document.hidden && document.hasFocus();
     const gamepad = new PlayerGamepad({
-      button(source, index, down) {
-        if (!down || acceptsPad()) setInput("pad-" + source, index, down);
+      button(player, source, index, down) {
+        if (down && state !== "playing") {
+          gamepadLabels[player].animate([{ backgroundColor: "#496255" }, { backgroundColor: "transparent" }], 450);
+        }
+        if (!down || acceptsPad()) setInput("pad-" + source, index, down, player);
       },
-      axis(index, value) {
-        if (acceptsPad()) post("axis", { index, value });
+      axis(player, index, value) {
+        if (acceptsPad()) post("axis", { player, index, value });
       },
       disconnect: clearGamepad,
       status: showGamepad
@@ -104,10 +110,10 @@
     document.addEventListener("keydown", resume, true);
     window.addEventListener("pagehide", () => {
       gamepad.terminate();
-      clearGamepad();
+      clearInputs();
     });
   } else {
-    showGamepad("blocked");
+    gamepadLabels.forEach((label, player) => showGamepad(player, "blocked"));
   }
   function pulse(index) {
     const source = "pulse" + (++pulses);

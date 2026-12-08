@@ -64,7 +64,12 @@
       </aside>
     </div>
     <section class="panel controls" aria-labelledby="controls-title">
-      <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="controls-title">操作面板</h2><span class="controls-hint" id="gamepad-status" role="status">连接后按一下手柄按钮</span></div>
+      <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="controls-title">操作面板</h2>
+        <div class="controls-hint" role="status">
+          <span id="gamepad-status">1P 手柄 · 按手柄按钮连接</span>
+          <span id="gamepad-status-2">2P 手柄 · 按手柄按钮连接</span>
+        </div>
+      </div>
       <div class="bindings">
         <div class="binding"><span>移动</span><div class="dpad" aria-label="方向键"><button data-input="4" class="up" aria-label="向上" disabled>↑</button><button data-input="6" aria-label="向左" disabled>←</button><button data-input="5" aria-label="向下" disabled>↓</button><button data-input="7" aria-label="向右" disabled>→</button></div></div>
         <div class="binding"><span>动作键</span><div class="action-keys"><button data-input="0" disabled>Z</button><button data-input="8" disabled>X</button><button data-input="10" disabled>C</button><button data-input="1" disabled>A</button><button data-input="9" disabled>S</button><button data-input="11" disabled>D</button></div></div>
@@ -79,8 +84,8 @@
     <div class="dialog-top"><h2 id="dialog-title"></h2><button class="close" id="close-dialog" aria-label="关闭">×</button></div>
     <div id="guide-content" class="dialog-body">
       <h3>开始一局</h3><p>街机游戏选原始 ZIP 文件并保留短文件名。启动后按 <kbd>5</kbd> 投币，再按 <kbd>1</kbd> 开始。主机游戏请从压缩包中取出卡带文件再载入，播放器会识别系统。</p>
-      <h3>连接手柄</h3><p>在 macOS 的“系统设置 → 蓝牙”配对手柄，也可以用 USB 连接。打开播放器，点击页面并按一下手柄按钮，操作面板会显示当前 1P 手柄。请选择浏览器识别为标准布局的设备。若浏览器限制本地网页访问手柄，可用 Python 3 运行包里的 <code>open_local.py</code> 再试。</p>
-      <p>用十字键或左摇杆移动。Xbox 的 View、PlayStation 的 Create / Share 对应投币或 Select，Menu、Options 对应开始。四个面键和肩键控制游戏动作。连接多只手柄时会保留当前 1P，断开后会选用下一只可用手柄。</p>
+      <h3>连接手柄</h3><p>在 macOS 的“系统设置 → 蓝牙”配对一只或两只手柄，也可以用 USB 连接。点击播放器页面，再各按一下手柄按钮。操作面板按浏览器识别顺序显示 1P 和 2P。开局前按手柄按钮，对应的玩家标签会亮起。断开一只时，另一位玩家保留原位。若浏览器限制本地网页访问手柄，可用 Python 3 运行包里的 <code>open_local.py</code>。</p>
+      <h3>同机双人</h3><p>选择支持双人的街机游戏。每人用自己的 Xbox View 或 PlayStation Create / SHARE 投币，再用 Menu 或 OPTIONS 开始或加入。十字键和左摇杆控制各自的方向。NES、SNES 请在游戏里选择双人模式。能否同时游玩由游戏决定，部分游戏采用轮流制。GB、GBC 和 GBA 的通信线联机需要多机模拟，当前播放器运行一台掌机。</p>
       <h3>支持的主机卡带</h3><p>红白机用 <code>.nes</code>，超级任天堂用 <code>.sfc</code> 或 <code>.smc</code>，Game Boy 系列用 <code>.gb</code>、<code>.gbc</code> 或 <code>.gba</code>。主机手柄的 Select 和 Start 分别是 <kbd>5</kbd> 和 <kbd>1</kbd>。<kbd>Z</kbd>、<kbd>X</kbd> 对应 B、A，超级任天堂的 Y、X 对应 <kbd>A</kbd>、<kbd>S</kbd>，肩键 L、R 对应 <kbd>C</kbd>、<kbd>D</kbd>。</p>
       <h3>选择哪个街机核心</h3><p>FBNeo 的 ROM 集选 FinalBurn Neo。标为 MAME 2003-Plus 的选同名核心。其他 MAME 版本的 ROM 可能需要不同的核心或文件版本。</p>
       <h3>游戏进度</h3><p>本局数据保存在内存中，结束游戏或关闭页面时会释放。</p>

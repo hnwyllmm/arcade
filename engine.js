@@ -9,34 +9,37 @@
   let paused = false;
   let muted = false;
   let keys = [];
-  const held = new Map();
-  const activeAxes = new Set();
+  const playerButtons = [new Map(), new Map()];
+  const activeAxes = [new Set(), new Set()];
   const report = (type, data = {}) => parent.postMessage({ arcade: true, type, ...data }, "*");
 
   function releaseInputs() {
-    for (const index of held.keys()) machine._simulate_input(0, index, 0);
-    held.clear();
-    releaseAxes();
+    playerButtons.forEach((held, player) => {
+      for (const index of held.keys()) machine._simulate_input(player, index, 0);
+      held.clear();
+      releaseAxes(player);
+    });
   }
 
-  function moveAxis(index, value) {
+  function moveAxis(player, index, value) {
     // EmulatorJS exposes a positive and a negative RetroPad input for each axis.
     const positive = 16 + 2 * index;
     const negative = positive + 1;
-    machine._simulate_input(0, value < 0 ? negative : positive, Math.abs(value));
-    machine._simulate_input(0, value < 0 ? positive : negative, 0);
-    if (value === 0) activeAxes.delete(index);
-    else activeAxes.add(index);
+    machine._simulate_input(player, value < 0 ? negative : positive, Math.abs(value));
+    machine._simulate_input(player, value < 0 ? positive : negative, 0);
+    if (value === 0) activeAxes[player].delete(index);
+    else activeAxes[player].add(index);
   }
 
-  function releaseAxes() {
-    for (const index of activeAxes) moveAxis(index, 0);
+  function releaseAxes(player) {
+    for (const index of activeAxes[player]) moveAxis(player, index, 0);
   }
 
-  function input(index, down) {
+  function input(player, index, down) {
+    const held = playerButtons[player];
     if (down) {
       held.set(index, { frame: machine._get_current_frame_count() });
-      machine._simulate_input(0, index, 1);
+      machine._simulate_input(player, index, 1);
       return;
     }
     const press = held.get(index);
@@ -50,7 +53,7 @@
         requestAnimationFrame(releaseAfterSample);
         return;
       }
-      machine._simulate_input(0, index, 0);
+      machine._simulate_input(player, index, 0);
       held.delete(index);
     }
     releaseAfterSample();
@@ -236,18 +239,20 @@
       return;
     }
     if (!live) return;
+    const player = message.player ?? 0;
+    if (player !== 0 && player !== 1) return;
     switch (message.type) {
       case "input":
         if (paused || !Number.isInteger(message.index) || message.index < 0 || message.index > 15) return;
-        input(message.index, message.down);
+        input(player, message.index, message.down);
         if (message.down) unlockAudio();
         break;
       case "axis":
         if (paused || !Number.isInteger(message.index) || message.index < 0 || message.index > 3 ||
             !Number.isInteger(message.value) || Math.abs(message.value) > 32767) return;
-        moveAxis(message.index, message.value);
+        moveAxis(player, message.index, message.value);
         break;
-      case "releaseAxes": releaseAxes(); break;
+      case "releaseAxes": releaseAxes(player); break;
       case "release": releaseInputs(); break;
       case "pause":
         releaseInputs();
