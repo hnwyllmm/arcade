@@ -18,6 +18,21 @@
 
 部分街机游戏需要匹配版本的 BIOS 或母版 ZIP，可在载入游戏时一并添加。例如，部分 Neo Geo 游戏需要 `neogeo.zip`。首次试机可以选择获准个人非商用游玩的《Gridlee》。[MAME 官方下载页](https://www.mamedev.org/roms/gridlee/)
 
+## 用手柄玩
+
+在 macOS 的 **系统设置 → 蓝牙** 中配对手柄，也可以用 USB 连接。在播放器中点一下页面，再按一下手柄按钮。操作面板显示 **1P 手柄** 和设备名称后，就能用它玩全部五个核心。播放器通过浏览器的 Gamepad API 读取标准布局手柄，沿用 EmulatorJS 4.2.3 的开源组件和默认按键映射。[EmulatorJS 手柄组件](https://github.com/EmulatorJS/EmulatorJS/blob/v4.2.3/data/src/gamepad.js)
+
+| 操作 | Xbox 手柄 | PlayStation 手柄 |
+| --- | --- | --- |
+| 移动 | 十字键或左摇杆 | 十字键或左摇杆 |
+| 街机投币 / 主机 Select | View（双窗口键） | Create 或 SHARE |
+| 街机 1P 开始 / 主机 Start | Menu（三横线键） | OPTIONS |
+| 游戏动作 | A、B、X、Y 和肩键 | ×、○、□、△ 和肩键 |
+
+同时连接多只标准手柄时，播放器使用一只控制 1P。断开当前手柄后，另一只可接替。若显示“此手柄未报告标准布局”，可将支持多种模式的手柄切换到厂商推荐的 macOS 兼容模式，重新配对。若显示“浏览器未开放手柄”，可在解压目录运行 `python3 open_local.py`，通过本机地址打开播放器。
+
+## 用键盘玩
+
 方向键移动，`5` 投币或 Select，`1` 开始或 Start，`P` 暂停。主机上 `Z`、`X` 对应 B、A，`A`、`S` 对应 Y、X，`C`、`D` 对应 L、R。当前版本的游戏进度保存在本局内存中，结束本局或关闭网页时会释放。
 
 ## 从源码构建

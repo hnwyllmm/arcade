@@ -59,6 +59,8 @@ def build(output):
             for core in cores.values()
         ),
         "ENGINE": script(ROOT / "engine.js"),
+        "GAMEPAD_READER": script(ROOT / "vendor" / "emulatorjs" / "gamepad.js"),
+        "GAMEPAD_INPUT": script(ROOT / "gamepad-input.js"),
         "APP": script(ROOT / "app.js"),
     }
     template = (ROOT / "index.template.html").read_text(encoding="utf-8")

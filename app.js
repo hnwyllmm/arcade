@@ -65,6 +65,50 @@
     for (const button of padButtons) button.classList.remove("held");
     post("release");
   }
+  function clearGamepad() {
+    for (const [source, index] of inputs) {
+      if (source.startsWith("pad-")) setInput(source, index, false);
+    }
+    post("releaseAxes");
+  }
+  function showGamepad(status, name) {
+    const messages = {
+      connected: "1P 手柄 · " + (name || "已连接"),
+      waiting: "连接后按一下手柄按钮",
+      unmapped: "此手柄未报告标准布局",
+      blocked: "浏览器未开放手柄 · 参见使用指南"
+    };
+    const label = byId("gamepad-status");
+    label.textContent = messages[status];
+    label.title = messages[status];
+    label.dataset.state = status;
+  }
+  if (typeof navigator.getGamepads === "function" || typeof navigator.webkitGetGamepads === "function") {
+    const acceptsPad = () => state === "playing" && !dialog.open && !document.hidden && document.hasFocus();
+    const gamepad = new PlayerGamepad({
+      button(source, index, down) {
+        if (!down || acceptsPad()) setInput("pad-" + source, index, down);
+      },
+      axis(index, value) {
+        if (acceptsPad()) post("axis", { index, value });
+      },
+      disconnect: clearGamepad,
+      status: showGamepad
+    });
+    const resume = () => gamepad.resume();
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("focus", resume);
+    window.addEventListener("gamepadconnected", resume);
+    window.addEventListener("gamepaddisconnected", event => gamepad.deviceDisconnected(event.gamepad));
+    document.addEventListener("pointerdown", resume, true);
+    document.addEventListener("keydown", resume, true);
+    window.addEventListener("pagehide", () => {
+      gamepad.terminate();
+      clearGamepad();
+    });
+  } else {
+    showGamepad("blocked");
+  }
   function pulse(index) {
     const source = "pulse" + (++pulses);
     const owner = frame;

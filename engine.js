@@ -10,11 +10,27 @@
   let muted = false;
   let keys = [];
   const held = new Map();
+  const activeAxes = new Set();
   const report = (type, data = {}) => parent.postMessage({ arcade: true, type, ...data }, "*");
 
   function releaseInputs() {
     for (const index of held.keys()) machine._simulate_input(0, index, 0);
     held.clear();
+    releaseAxes();
+  }
+
+  function moveAxis(index, value) {
+    // EmulatorJS exposes a positive and a negative RetroPad input for each axis.
+    const positive = 16 + 2 * index;
+    const negative = positive + 1;
+    machine._simulate_input(0, value < 0 ? negative : positive, Math.abs(value));
+    machine._simulate_input(0, value < 0 ? positive : negative, 0);
+    if (value === 0) activeAxes.delete(index);
+    else activeAxes.add(index);
+  }
+
+  function releaseAxes() {
+    for (const index of activeAxes) moveAxis(index, 0);
   }
 
   function input(index, down) {
@@ -226,6 +242,12 @@
         input(message.index, message.down);
         if (message.down) unlockAudio();
         break;
+      case "axis":
+        if (paused || !Number.isInteger(message.index) || message.index < 0 || message.index > 3 ||
+            !Number.isInteger(message.value) || Math.abs(message.value) > 32767) return;
+        moveAxis(message.index, message.value);
+        break;
+      case "releaseAxes": releaseAxes(); break;
       case "release": releaseInputs(); break;
       case "pause":
         releaseInputs();

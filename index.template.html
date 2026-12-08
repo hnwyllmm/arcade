@@ -64,7 +64,7 @@
       </aside>
     </div>
     <section class="panel controls" aria-labelledby="controls-title">
-      <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="controls-title">操作面板</h2><span class="controls-hint">键盘或点按</span></div>
+      <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="controls-title">操作面板</h2><span class="controls-hint" id="gamepad-status" role="status">连接后按一下手柄按钮</span></div>
       <div class="bindings">
         <div class="binding"><span>移动</span><div class="dpad" aria-label="方向键"><button data-input="4" class="up" aria-label="向上" disabled>↑</button><button data-input="6" aria-label="向左" disabled>←</button><button data-input="5" aria-label="向下" disabled>↓</button><button data-input="7" aria-label="向右" disabled>→</button></div></div>
         <div class="binding"><span>动作键</span><div class="action-keys"><button data-input="0" disabled>Z</button><button data-input="8" disabled>X</button><button data-input="10" disabled>C</button><button data-input="1" disabled>A</button><button data-input="9" disabled>S</button><button data-input="11" disabled>D</button></div></div>
@@ -79,6 +79,8 @@
     <div class="dialog-top"><h2 id="dialog-title"></h2><button class="close" id="close-dialog" aria-label="关闭">×</button></div>
     <div id="guide-content" class="dialog-body">
       <h3>开始一局</h3><p>街机游戏选原始 ZIP 文件并保留短文件名。启动后按 <kbd>5</kbd> 投币，再按 <kbd>1</kbd> 开始。主机游戏请从压缩包中取出卡带文件再载入，播放器会识别系统。</p>
+      <h3>连接手柄</h3><p>在 macOS 的“系统设置 → 蓝牙”配对手柄，也可以用 USB 连接。打开播放器，点击页面并按一下手柄按钮，操作面板会显示当前 1P 手柄。请选择浏览器识别为标准布局的设备。若浏览器限制本地网页访问手柄，可用 Python 3 运行包里的 <code>open_local.py</code> 再试。</p>
+      <p>用十字键或左摇杆移动。Xbox 的 View、PlayStation 的 Create / Share 对应投币或 Select，Menu、Options 对应开始。四个面键和肩键控制游戏动作。连接多只手柄时会保留当前 1P，断开后会选用下一只可用手柄。</p>
       <h3>支持的主机卡带</h3><p>红白机用 <code>.nes</code>，超级任天堂用 <code>.sfc</code> 或 <code>.smc</code>，Game Boy 系列用 <code>.gb</code>、<code>.gbc</code> 或 <code>.gba</code>。主机手柄的 Select 和 Start 分别是 <kbd>5</kbd> 和 <kbd>1</kbd>。<kbd>Z</kbd>、<kbd>X</kbd> 对应 B、A，超级任天堂的 Y、X 对应 <kbd>A</kbd>、<kbd>S</kbd>，肩键 L、R 对应 <kbd>C</kbd>、<kbd>D</kbd>。</p>
       <h3>选择哪个街机核心</h3><p>FBNeo 的 ROM 集选 FinalBurn Neo。标为 MAME 2003-Plus 的选同名核心。其他 MAME 版本的 ROM 可能需要不同的核心或文件版本。</p>
       <h3>游戏进度</h3><p>本局数据保存在内存中，结束游戏或关闭页面时会释放。</p>
@@ -87,13 +89,15 @@
     </div>
     <div id="about-content" class="dialog-body" hidden>
       <p>此离线版使用 EmulatorJS 4.2.3 提供的 WebAssembly 核心和 RetroArch 运行时。街机核心及其上游许可适用于个人非商用游玩。</p>
-      <p class="sources">__CORE_LINKS__ <a href="https://github.com/EmulatorJS/RetroArch/tree/6dd4353" target="_blank" rel="noopener noreferrer">RetroArch ↗</a><a href="https://github.com/EmulatorJS/build" target="_blank" rel="noopener noreferrer">EmulatorJS 构建源码 ↗</a></p>
+      <p class="sources">__CORE_LINKS__ <a href="https://github.com/EmulatorJS/RetroArch/tree/6dd4353" target="_blank" rel="noopener noreferrer">RetroArch ↗</a><a href="https://github.com/EmulatorJS/EmulatorJS/blob/v4.2.3/data/src/gamepad.js" target="_blank" rel="noopener noreferrer">EmulatorJS 手柄组件 ↗</a><a href="https://github.com/EmulatorJS/build" target="_blank" rel="noopener noreferrer">EmulatorJS 构建源码 ↗</a></p>
       __LICENSES__
     </div>
   </dialog>
   <script type="application/json" id="core-catalog">__CORE_CATALOG__</script>
   __CORE_ASSETS__
   <script type="text/plain" id="engine-source">__ENGINE__</script>
+  <script>__GAMEPAD_READER__</script>
+  <script>__GAMEPAD_INPUT__</script>
   <script>__APP__</script>
 </body>
 </html>
