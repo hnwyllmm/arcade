@@ -1,0 +1,27 @@
+{
+  "fbneo": {
+    "name": "FinalBurn Neo",
+    "formats": {"zip": "街机"},
+    "source": "https://github.com/EmulatorJS/FBNeo"
+  },
+  "mame2003_plus": {
+    "name": "MAME 2003-Plus",
+    "formats": {"zip": "街机"},
+    "source": "https://github.com/EmulatorJS/mame2003-plus-libretro/tree/3a72dae"
+  },
+  "fceumm": {
+    "name": "FCEUmm",
+    "formats": {"nes": "红白机 / NES"},
+    "source": "https://github.com/EmulatorJS/libretro-fceumm"
+  },
+  "snes9x": {
+    "name": "Snes9x",
+    "formats": {"sfc": "超级任天堂 / SNES", "smc": "超级任天堂 / SNES"},
+    "source": "https://github.com/EmulatorJS/snes9x"
+  },
+  "mgba": {
+    "name": "mGBA",
+    "formats": {"gb": "Game Boy", "gbc": "Game Boy Color", "gba": "Game Boy Advance"},
+    "source": "https://github.com/EmulatorJS/mgba"
+  }
+}

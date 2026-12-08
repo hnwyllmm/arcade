@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; frame-src about:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>夜航街机厅</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap mast">
+      <h1><span class="brand-mark" aria-hidden="true"><i></i></span>夜航街机厅</h1>
+      <div class="mast-end"><span class="local"><i class="led"></i>本地模式</span><button class="subtle" id="guide"><span class="help-icon" aria-hidden="true">?</span>使用指南</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="station">
+      <section class="monitor" aria-labelledby="monitor-title" id="monitor">
+        <div class="monitor-top"><h2 id="monitor-title"><i class="screen-icon" aria-hidden="true"></i>游戏屏幕</h2><span id="status" class="status" role="status"><i class="led"></i><span id="status-text">待机</span></span></div>
+        <div class="bezel">
+          <div id="screen" tabindex="-1">
+            <div id="standby" class="standby">
+              <img class="skyline" src="__ART__" alt="橘色落日下的像素城市街景">
+              <div class="attract"><span class="standby-label"><i></i>等待载入 ROM</span></div>
+            </div>
+            <div id="overlay" class="overlay" hidden><div class="overlay-card"><strong id="overlay-title"></strong><p id="overlay-text"></p><button id="resume" class="bright mini" hidden>继续游戏</button></div></div>
+          </div>
+        </div>
+        <div class="monitor-foot"><span class="grille" aria-hidden="true"></span><div><button id="mute" class="utility" disabled aria-pressed="false"><span class="sound-icon" aria-hidden="true">◖))</span><span id="sound-text">静音</span></button><button id="fullscreen" class="utility" disabled><i class="expand-icon" aria-hidden="true"></i><span id="full-text">全屏</span></button></div></div>
+      </section>
+      <aside class="panel setup" aria-labelledby="setup-title">
+        <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="setup-title">载入游戏</h2></div>
+        <div id="setup-form">
+          <input class="file-input" id="rom-file" type="file" accept="__ACCEPT__">
+          <button class="drop" id="choose-rom" type="button">
+            <span class="cartridge" aria-hidden="true"><i></i></span>
+            <strong id="rom-name">选择游戏 ROM</strong>
+            <span id="rom-detail">拖入街机 ZIP 或主机卡带文件</span>
+          </button>
+          <fieldset class="core-choice"><legend>模拟核心</legend><div class="segments">
+            <label><input type="radio" name="core" value="fbneo" checked><span>FinalBurn Neo</span></label>
+            <label><input type="radio" name="core" value="mame2003_plus"><span>MAME 2003-Plus</span></label>
+          </div></fieldset>
+          <div id="console-info" hidden><span>识别到的系统</span><strong id="console-system"></strong><small id="console-core"></small></div>
+          <div id="arcade-extras">
+            <div class="extra-head"><h3>BIOS / 母版</h3><span>按需添加</span></div>
+            <input class="file-input" id="extra-files" type="file" accept=".zip,application/zip" multiple>
+            <button class="aux" id="add-extras"><b aria-hidden="true">＋</b> 添加依赖文件</button>
+            <ul id="extras-list" aria-label="已选依赖文件"></ul>
+          </div>
+          <p class="notice" id="notice" role="alert" hidden></p>
+          <button id="launch" class="bright" disabled><i class="play-icon" aria-hidden="true"></i>启动游戏</button>
+        </div>
+        <div id="session" hidden>
+          <div class="playing-card"><div class="cartridge" aria-hidden="true"><i></i></div><div><strong id="game-title"></strong><small id="game-set"></small></div></div>
+          <dl class="game-meta"><div><dt>模拟核心</dt><dd id="active-core"></dd></div><div id="active-extras-row"><dt>依赖文件</dt><dd id="active-extras"></dd></div></dl>
+          <div class="session-actions"><button id="coin" class="bright" disabled><span id="select-action">投币</span> <kbd>5</kbd></button><button id="start-one" class="outline" disabled><span id="start-action">1P 开始</span> <kbd>1</kbd></button></div>
+          <button id="pause" class="aux" disabled>暂停游戏 <kbd>P</kbd></button>
+          <button id="end" class="exit-btn">结束本局</button>
+        </div>
+      </aside>
+    </div>
+    <section class="panel controls" aria-labelledby="controls-title">
+      <div class="panel-head"><span class="accent" aria-hidden="true"></span><h2 id="controls-title">操作面板</h2><span class="controls-hint">键盘或点按</span></div>
+      <div class="bindings">
+        <div class="binding"><span>移动</span><div class="dpad" aria-label="方向键"><button data-input="4" class="up" aria-label="向上" disabled>↑</button><button data-input="6" aria-label="向左" disabled>←</button><button data-input="5" aria-label="向下" disabled>↓</button><button data-input="7" aria-label="向右" disabled>→</button></div></div>
+        <div class="binding"><span>动作键</span><div class="action-keys"><button data-input="0" disabled>Z</button><button data-input="8" disabled>X</button><button data-input="10" disabled>C</button><button data-input="1" disabled>A</button><button data-input="9" disabled>S</button><button data-input="11" disabled>D</button></div></div>
+        <div class="binding"><span id="select-label">投币</span><button data-input="2" aria-labelledby="select-label" disabled>5</button></div>
+        <div class="binding"><span id="start-label">1P 开始</span><button data-input="3" aria-labelledby="start-label" disabled>1</button></div>
+        <div class="binding"><span>暂停 / 继续</span><button id="pause-key" aria-label="按 P 暂停或继续" disabled>P</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>ROM 只在本机读取</span><button class="text-btn" id="about">核心与许可</button></footer>
+  <dialog id="info-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button class="close" id="close-dialog" aria-label="关闭">×</button></div>
+    <div id="guide-content" class="dialog-body">
+      <h3>开始一局</h3><p>街机游戏选原始 ZIP 文件并保留短文件名。启动后按 <kbd>5</kbd> 投币，再按 <kbd>1</kbd> 开始。主机游戏请从压缩包中取出卡带文件再载入，播放器会识别系统。</p>
+      <h3>支持的主机卡带</h3><p>红白机用 <code>.nes</code>，超级任天堂用 <code>.sfc</code> 或 <code>.smc</code>，Game Boy 系列用 <code>.gb</code>、<code>.gbc</code> 或 <code>.gba</code>。主机手柄的 Select 和 Start 分别是 <kbd>5</kbd> 和 <kbd>1</kbd>。<kbd>Z</kbd>、<kbd>X</kbd> 对应 B、A，超级任天堂的 Y、X 对应 <kbd>A</kbd>、<kbd>S</kbd>，肩键 L、R 对应 <kbd>C</kbd>、<kbd>D</kbd>。</p>
+      <h3>选择哪个街机核心</h3><p>FBNeo 的 ROM 集选 FinalBurn Neo。标为 MAME 2003-Plus 的选同名核心。其他 MAME 版本的 ROM 可能需要不同的核心或文件版本。</p>
+      <h3>游戏进度</h3><p>本局数据保存在内存中，结束游戏或关闭页面时会释放。</p>
+      <h3>什么时候要补文件</h3><p>部分 Neo Geo 游戏需要同版本的 <code>neogeo.zip</code>。遇到拆分版或克隆版，再把对应的母版 ZIP 加到“依赖文件”。所有包都保持压缩状态，游戏本体仍选在第一个框里。</p>
+      <h3>用一个已知游戏试机</h3><p>两个街机核心都支持《Gridlee》。作者授权个人非商用游玩，可在 MAME 官网勾选页面说明后下载，再载入 <code>gridlee.zip</code>。<a href="https://www.mamedev.org/roms/gridlee/" target="_blank" rel="noopener noreferrer">Gridlee 官方下载页 ↗</a></p>
+    </div>
+    <div id="about-content" class="dialog-body" hidden>
+      <p>此离线版使用 EmulatorJS 4.2.3 提供的 WebAssembly 核心和 RetroArch 运行时。街机核心及其上游许可适用于个人非商用游玩。</p>
+      <p class="sources">__CORE_LINKS__ <a href="https://github.com/EmulatorJS/RetroArch/tree/6dd4353" target="_blank" rel="noopener noreferrer">RetroArch ↗</a><a href="https://github.com/EmulatorJS/build" target="_blank" rel="noopener noreferrer">EmulatorJS 构建源码 ↗</a></p>
+      __LICENSES__
+    </div>
+  </dialog>
+  <script type="application/json" id="core-catalog">__CORE_CATALOG__</script>
+  __CORE_ASSETS__
+  <script type="text/plain" id="engine-source">__ENGINE__</script>
+  <script>__APP__</script>
+</body>
+</html>
